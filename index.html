@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADA Web Compliance — Make Your Website Accessible for Everyone</title>
+  <meta name="description" content="Ensure your website meets ADA and WCAG 2.1 accessibility standards. Protect your business and reach more users with our compliance solutions." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:    #1a56db;
+      --blue-dk: #1041b2;
+      --teal:    #0e9f6e;
+      --dark:    #111827;
+      --mid:     #374151;
+      --muted:   #6b7280;
+      --light:   #f9fafb;
+      --border:  #e5e7eb;
+      --white:   #ffffff;
+      --shadow:  0 4px 24px rgba(0,0,0,.10);
+      --radius:  10px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, sans-serif;
+      color: var(--dark);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    /* ── Skip link ── */
+    .skip-link {
+      position: absolute;
+      top: -999px;
+      left: 1rem;
+      padding: .5rem 1rem;
+      background: var(--blue);
+      color: var(--white);
+      border-radius: var(--radius);
+      font-weight: 600;
+      text-decoration: none;
+      z-index: 9999;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    /* ── Nav ── */
+    header {
+      position: sticky;
+      top: 0;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+    }
+    nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--blue);
+      text-decoration: none;
+    }
+    .nav-brand svg { flex-shrink: 0; }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--mid);
+      font-weight: 500;
+      font-size: .95rem;
+      transition: color .2s;
+    }
+    .nav-links a:hover,
+    .nav-links a:focus { color: var(--blue); outline: 2px solid transparent; }
+    .nav-links a:focus-visible { outline: 2px solid var(--blue); border-radius: 3px; }
+    .btn-nav {
+      background: var(--blue);
+      color: var(--white);
+      padding: .55rem 1.3rem;
+      border-radius: var(--radius);
+      font-weight: 600;
+      font-size: .9rem;
+      text-decoration: none;
+      transition: background .2s;
+      white-space: nowrap;
+    }
+    .btn-nav:hover,
+    .btn-nav:focus { background: var(--blue-dk); }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1a56db 55%, #0e9f6e 100%);
+      color: var(--white);
+      padding: 6rem 1.5rem 5rem;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,.18);
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: 999px;
+      padding: .3rem 1rem;
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.15;
+      max-width: 780px;
+      margin: 0 auto 1.25rem;
+    }
+    .hero h1 span { color: #86efac; }
+    .hero p {
+      font-size: clamp(1rem, 2.2vw, 1.2rem);
+      max-width: 600px;
+      margin: 0 auto 2.5rem;
+      opacity: .9;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+    .btn-primary {
+      background: var(--white);
+      color: var(--blue);
+      padding: .85rem 2rem;
+      border-radius: var(--radius);
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-primary:hover,
+    .btn-primary:focus { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,.2); }
+    .btn-outline {
+      border: 2px solid rgba(255,255,255,.75);
+      color: var(--white);
+      padding: .85rem 2rem;
+      border-radius: var(--radius);
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: background .2s;
+    }
+    .btn-outline:hover,
+    .btn-outline:focus { background: rgba(255,255,255,.15); }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      justify-content: center;
+      margin-top: 4rem;
+      border-top: 1px solid rgba(255,255,255,.2);
+      padding-top: 2.5rem;
+    }
+    .hero-stat { text-align: center; }
+    .hero-stat strong { display: block; font-size: 2rem; font-weight: 800; }
+    .hero-stat span { font-size: .85rem; opacity: .8; }
+
+    /* ── Section wrapper ── */
+    .section { padding: 5rem 1.5rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-tag {
+      display: inline-block;
+      color: var(--blue);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: .6rem;
+    }
+    .section-heading {
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: .75rem;
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 580px;
+      margin-bottom: 3rem;
+    }
+
+    /* ── Features ── */
+    .features { background: var(--light); }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.75rem;
+    }
+    .feature-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .feature-card:hover { transform: translateY(-4px); box-shadow: 0 8px 32px rgba(0,0,0,.12); }
+    .feature-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+      font-size: 1.5rem;
+    }
+    .icon-blue  { background: #eff6ff; }
+    .icon-teal  { background: #ecfdf5; }
+    .icon-amber { background: #fffbeb; }
+    .icon-purple{ background: #f5f3ff; }
+    .icon-red   { background: #fff1f2; }
+    .icon-indigo{ background: #eef2ff; }
+    .feature-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: .5rem; }
+    .feature-card p  { color: var(--muted); font-size: .95rem; }
+
+    /* ── How it works ── */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      counter-reset: step;
+    }
+    .step {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      position: relative;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: var(--white);
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+    .step h3 { font-size: 1rem; font-weight: 700; margin-bottom: .4rem; }
+    .step p   { color: var(--muted); font-size: .9rem; }
+
+    /* ── Testimonial ── */
+    .testimonials { background: var(--light); }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .testimonial-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+    .stars { color: #f59e0b; font-size: 1rem; margin-bottom: 1rem; letter-spacing: .1em; }
+    .testimonial-card blockquote {
+      font-size: .95rem;
+      color: var(--mid);
+      font-style: italic;
+      margin-bottom: 1.25rem;
+    }
+    .testimonial-author { display: flex; align-items: center; gap: .75rem; }
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: .9rem;
+      flex-shrink: 0;
+    }
+    .author-info strong { display: block; font-size: .9rem; }
+    .author-info span   { font-size: .8rem; color: var(--muted); }
+
+    /* ── Contact form ── */
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    @media (max-width: 720px) { .contact-wrap { grid-template-columns: 1fr; gap: 2.5rem; } }
+    .contact-info h2 { font-size: clamp(1.5rem,3vw,2rem); font-weight: 800; margin-bottom: .75rem; }
+    .contact-info p  { color: var(--muted); margin-bottom: 1.5rem; }
+    .contact-detail  { display: flex; align-items: center; gap: .75rem; margin-bottom: 1rem; }
+    .contact-detail span { font-size: 1.2rem; }
+    .contact-detail p    { margin: 0; color: var(--mid); font-size: .95rem; }
+
+    form { display: flex; flex-direction: column; gap: 1.25rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 480px) { .form-row { grid-template-columns: 1fr; } }
+    label { display: block; font-size: .875rem; font-weight: 600; margin-bottom: .35rem; color: var(--mid); }
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea {
+      width: 100%;
+      padding: .7rem 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      font-size: .95rem;
+      font-family: inherit;
+      color: var(--dark);
+      background: var(--white);
+      transition: border-color .2s, box-shadow .2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(26,86,219,.15);
+    }
+    textarea { resize: vertical; min-height: 130px; }
+    .checkbox-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: .6rem;
+      font-size: .875rem;
+      color: var(--mid);
+    }
+    .checkbox-wrap input[type="checkbox"] { margin-top: .2rem; accent-color: var(--blue); }
+    .btn-submit {
+      background: var(--blue);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      padding: .9rem 2rem;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s, transform .2s;
+      align-self: flex-start;
+    }
+    .btn-submit:hover,
+    .btn-submit:focus { background: var(--blue-dk); transform: translateY(-1px); }
+    .btn-submit:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+    /* ── CTA Banner ── */
+    .cta-banner {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1a56db 100%);
+      color: var(--white);
+      padding: 4.5rem 1.5rem;
+      text-align: center;
+    }
+    .cta-banner h2 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); font-weight: 800; margin-bottom: .75rem; }
+    .cta-banner p  { opacity: .85; font-size: 1.05rem; max-width: 520px; margin: 0 auto 2rem; }
+    .cta-btns      { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--dark);
+      color: #d1d5db;
+      padding: 3rem 1.5rem 2rem;
+    }
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 2.5rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      margin-bottom: 2rem;
+    }
+    @media (max-width: 700px) { .footer-top { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 440px) { .footer-top { grid-template-columns: 1fr; } }
+    .footer-brand { color: var(--white); font-size: 1.1rem; font-weight: 700; margin-bottom: .5rem; }
+    footer nav h4 { color: var(--white); font-size: .85rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; margin-bottom: .9rem; }
+    footer nav ul  { list-style: none; display: flex; flex-direction: column; gap: .5rem; }
+    footer nav a   { color: #9ca3af; text-decoration: none; font-size: .88rem; transition: color .2s; }
+    footer nav a:hover { color: var(--white); }
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: .82rem;
+      color: #9ca3af;
+    }
+    .footer-bottom a { color: #9ca3af; text-decoration: none; }
+    .footer-bottom a:hover { color: var(--white); }
+
+    /* ── Focus visible global ── */
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--blue);
+      outline-offset: 2px;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body>
+
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ── NAVIGATION ── -->
+  <header role="banner">
+    <nav aria-label="Main navigation">
+      <a class="nav-brand" href="#" aria-label="ADA Comply Home">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="8" fill="#1a56db"/>
+          <circle cx="16" cy="10" r="3" fill="white"/>
+          <path d="M10 17c0-3.314 2.686-5 6-5s6 1.686 6 5v7H10v-7z" fill="white" opacity=".85"/>
+          <path d="M13 20l2 2 4-4" stroke="#1a56db" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        ADA Comply
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a class="btn-nav" href="#contact">Get a Free Audit</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ── HERO ── -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-badge" aria-label="Compliance badge">WCAG 2.1 &amp; ADA Compliant Solutions</div>
+      <h1 id="hero-heading">Make Your Website <span>Accessible</span> to Everyone</h1>
+      <p>ADA non-compliance lawsuits hit a record high last year. Protect your business, expand your audience, and meet federal accessibility requirements — without the technical headache.</p>
+      <div class="hero-cta">
+        <a class="btn-primary" href="#contact">Get Your Free Audit</a>
+        <a class="btn-outline" href="#how-it-works">See How It Works</a>
+      </div>
+      <div class="hero-stats" role="list" aria-label="Key statistics">
+        <div class="hero-stat" role="listitem">
+          <strong>4,600+</strong>
+          <span>ADA lawsuits filed in 2023</span>
+        </div>
+        <div class="hero-stat" role="listitem">
+          <strong>26%</strong>
+          <span>of U.S. adults live with a disability</span>
+        </div>
+        <div class="hero-stat" role="listitem">
+          <strong>$490B</strong>
+          <span>annual spending power of disabled Americans</span>
+        </div>
+        <div class="hero-stat" role="listitem">
+          <strong>98%</strong>
+          <span>of top websites have WCAG failures</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── FEATURES ── -->
+    <section class="section features" id="features" aria-labelledby="features-heading">
+      <div class="section-inner">
+        <span class="section-tag">What We Do</span>
+        <h2 class="section-heading" id="features-heading">Everything You Need for Full ADA Compliance</h2>
+        <p class="section-sub">Our comprehensive platform scans, reports, and remediates accessibility issues across your entire web presence.</p>
+        <div class="features-grid" role="list">
+
+          <article class="feature-card" role="listitem">
+            <div class="feature-icon icon-blue" aria-hidden="true">🔍</div>
+            <h3>Automated Site Scanning</h3>
+            <p>Deep crawl of every page against WCAG 2.1 A, AA, and AAA success criteria. Results delivered in minutes, not days.</p>
+          </article>
+
+          <article class="feature-card" role="listitem">
+            <div class="feature-icon icon-teal" aria-hidden="true">📋</div>
+            <h3>Detailed Compliance Reports</h3>
+            <p>Clear, prioritized reports with issue severity, affected elements, legal risk scores, and step-by-step remediation guidance.</p>
+          </article>
+
+          <article class="feature-card" role="listitem">
+            <div class="feature-icon icon-amber" aria-hidden="true">🛠️</div>
+            <h3>Expert Remediation Services</h3>
+            <p>Our certified accessibility specialists fix issues directly in your codebase — no hand-off friction, no guesswork.</p>
+          </article>
+
+          <article class="feature-card" role="listitem">
+            <div class="feature-icon icon-purple" aria-hidden="true">📡</div>
+            <h3>Continuous Monitoring</h3>
+            <p>Automated re-scans after every deploy catch regressions before they become liabilities. Stay compliant as your site evolves.</p>
+          </article>
+
+          <article class="feature-card" role="listitem">
+            <div class="feature-icon icon-red" aria-hidden="true">⚖️</div>
+            <h3>Legal Shield Documentation</h3>
+            <p>Receive a signed Voluntary Product Accessibility Template (VPAT) and compliance certificate to use in your legal defense.</p>
+          </article>
+
+          <article class="feature-card" role="listitem">
+            <div class="feature-icon icon-indigo" aria-hidden="true">📚</div>
+            <h3>Team Training &amp; Workshops</h3>
+            <p>Live and on-demand training sessions equip your developers and content editors to build accessibly from day one.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── HOW IT WORKS ── -->
+    <section class="section" id="how-it-works" aria-labelledby="hiw-heading">
+      <div class="section-inner">
+        <span class="section-tag">Process</span>
+        <h2 class="section-heading" id="hiw-heading">Compliant in 4 Simple Steps</h2>
+        <p class="section-sub">From first scan to compliance certificate, our streamlined process gets you protected fast.</p>
+        <ol class="steps" aria-label="Compliance process steps">
+          <li class="step">
+            <div class="step-num" aria-label="Step 1">1</div>
+            <h3>Request Free Audit</h3>
+            <p>Submit your URL. We scan your site against all WCAG 2.1 criteria and identify every accessibility barrier.</p>
+          </li>
+          <li class="step">
+            <div class="step-num" aria-label="Step 2">2</div>
+            <h3>Review Your Report</h3>
+            <p>Receive a prioritized compliance report with legal risk scores and a clear remediation roadmap within 48 hours.</p>
+          </li>
+          <li class="step">
+            <div class="step-num" aria-label="Step 3">3</div>
+            <h3>We Fix the Issues</h3>
+            <p>Our team remediates every flagged issue — code fixes, content updates, and ARIA enhancements included.</p>
+          </li>
+          <li class="step">
+            <div class="step-num" aria-label="Step 4">4</div>
+            <h3>Stay Compliant</h3>
+            <p>Ongoing monitoring and quarterly re-audits keep you covered as regulations and your site content evolve.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ── TESTIMONIALS ── -->
+    <section class="section testimonials" id="testimonials" aria-labelledby="testimonials-heading">
+      <div class="section-inner">
+        <span class="section-tag">Testimonials</span>
+        <h2 class="section-heading" id="testimonials-heading">Trusted by Businesses Across Every Industry</h2>
+        <p class="section-sub">See what our clients say about their compliance journey.</p>
+        <div class="testimonials-grid">
+
+          <div class="testimonial-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>"We received a demand letter on a Tuesday. By Friday, ADA Comply had our site remediations deployed and a VPAT in our attorney's hands. Lawsuit dropped."</blockquote>
+            <div class="testimonial-author">
+              <div class="avatar" aria-hidden="true">MR</div>
+              <div class="author-info">
+                <strong>Maria R.</strong>
+                <span>E-Commerce Director, RetailCo</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>"The continuous monitoring caught a new WCAG failure introduced by a third-party widget within hours of deployment. That's peace of mind I can't put a price on."</blockquote>
+            <div class="testimonial-author">
+              <div class="avatar" aria-hidden="true">JT</div>
+              <div class="author-info">
+                <strong>James T.</strong>
+                <span>CTO, HealthFirst Portal</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>"Our team training session transformed how we build features. Accessibility is now baked into every sprint — not bolted on after the fact."</blockquote>
+            <div class="testimonial-author">
+              <div class="avatar" aria-hidden="true">SL</div>
+              <div class="author-info">
+                <strong>Sasha L.</strong>
+                <span>VP Engineering, GovTech Solutions</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CONTACT FORM ── -->
+    <section class="section" id="contact" aria-labelledby="contact-heading">
+      <div class="section-inner">
+        <div class="contact-wrap">
+
+          <div class="contact-info">
+            <span class="section-tag">Contact Us</span>
+            <h2 id="contact-heading">Get Your Free Accessibility Audit</h2>
+            <p>Tell us about your website and we'll provide a no-cost, no-obligation accessibility report. Our team responds within one business day.</p>
+
+            <div class="contact-detail">
+              <span aria-hidden="true">📧</span>
+              <p><strong>Email</strong><br />hello@adacomply.com</p>
+            </div>
+            <div class="contact-detail">
+              <span aria-hidden="true">📞</span>
+              <p><strong>Phone</strong><br />(800) 555-0192</p>
+            </div>
+            <div class="contact-detail">
+              <span aria-hidden="true">🕐</span>
+              <p><strong>Hours</strong><br />Mon–Fri, 8 AM – 6 PM ET</p>
+            </div>
+            <div class="contact-detail">
+              <span aria-hidden="true">⚡</span>
+              <p><strong>Response Time</strong><br />Within 1 business day</p>
+            </div>
+          </div>
+
+          <div>
+            <form action="#" method="post" novalidate aria-label="Free accessibility audit request form">
+              <div class="form-row">
+                <div>
+                  <label for="first-name">First Name <span aria-hidden="true">*</span></label>
+                  <input type="text" id="first-name" name="first_name" autocomplete="given-name" required aria-required="true" placeholder="Jane" />
+                </div>
+                <div>
+                  <label for="last-name">Last Name <span aria-hidden="true">*</span></label>
+                  <input type="text" id="last-name" name="last_name" autocomplete="family-name" required aria-required="true" placeholder="Smith" />
+                </div>
+              </div>
+
+              <div>
+                <label for="email">Business Email <span aria-hidden="true">*</span></label>
+                <input type="email" id="email" name="email" autocomplete="email" required aria-required="true" placeholder="jane@company.com" />
+              </div>
+
+              <div>
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="(555) 000-0000" />
+              </div>
+
+              <div>
+                <label for="website">Website URL <span aria-hidden="true">*</span></label>
+                <input type="text" id="website" name="website" required aria-required="true" placeholder="https://www.yoursite.com" />
+              </div>
+
+              <div>
+                <label for="company-size">Company Size</label>
+                <select id="company-size" name="company_size">
+                  <option value="">Select company size…</option>
+                  <option value="1-10">1–10 employees</option>
+                  <option value="11-50">11–50 employees</option>
+                  <option value="51-200">51–200 employees</option>
+                  <option value="201-500">201–500 employees</option>
+                  <option value="500+">500+ employees</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="service">Service Interest</label>
+                <select id="service" name="service">
+                  <option value="">Select a service…</option>
+                  <option value="audit">Free Accessibility Audit</option>
+                  <option value="remediation">Full Remediation</option>
+                  <option value="monitoring">Continuous Monitoring</option>
+                  <option value="training">Team Training</option>
+                  <option value="vpat">VPAT / Legal Documentation</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="message">Additional Details</label>
+                <textarea id="message" name="message" placeholder="Tell us about any specific concerns, deadlines, or legal notices you've received…"></textarea>
+              </div>
+
+              <div class="checkbox-wrap">
+                <input type="checkbox" id="consent" name="consent" required aria-required="true" />
+                <label for="consent">I agree to be contacted about ADA Comply services. We respect your privacy and will never share your information.</label>
+              </div>
+
+              <button type="submit" class="btn-submit">Request Free Audit →</button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CTA BANNER ── -->
+    <section class="cta-banner" aria-labelledby="cta-heading">
+      <h2 id="cta-heading">Don't Wait for a Lawsuit to Act</h2>
+      <p>ADA lawsuits are up 300% in 5 years. Every day without compliance is a legal risk. Get protected today — it's free to start.</p>
+      <div class="cta-btns">
+        <a class="btn-primary" href="#contact">Start Free Audit</a>
+        <a class="btn-outline" href="#features">Learn More</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand">ADA Comply</div>
+          <p style="font-size:.88rem;max-width:240px;line-height:1.6;color:#d1d5db;">Helping businesses build inclusive, legally compliant digital experiences since 2018.</p>
+        </div>
+        <nav aria-label="Services footer navigation">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#features">Accessibility Audits</a></li>
+            <li><a href="#features">Remediation</a></li>
+            <li><a href="#features">Monitoring</a></li>
+            <li><a href="#features">Training</a></li>
+            <li><a href="#features">VPAT &amp; Legal Docs</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Resources footer navigation">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="#">WCAG 2.1 Guide</a></li>
+            <li><a href="#">ADA Title III Overview</a></li>
+            <li><a href="#">Section 508</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Case Studies</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Company footer navigation">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Pricing</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#">Accessibility Statement</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 ADA Comply, Inc. All rights reserved.</p>
+        <div style="display:flex;gap:1.5rem;flex-wrap:wrap;">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Cookie Policy</a>
+          <a href="#">Accessibility Statement</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
